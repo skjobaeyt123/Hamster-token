@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Watch Ad & Hamster Token</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #fef3c7, #fef9f3);
+      font-family: 'Poppins', sans-serif;
+    }
+    .card {
+      background: #fff;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(90deg,#fbbf24,#f59e0b);
+      color: white;
+      font-weight: bold;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg,#f59e0b,#d97706);
+    }
+  </style>
+</head>
+<body class="p-4">
+
+  <!-- Balance Card -->
+  <div class="card text-center mb-4">
+    <h1 class="text-2xl font-bold text-yellow-600">🐹 Hamster Balance</h1>
+    <p id="balance" class="text-3xl font-extrabold mt-2">0.0</p>
+    <p class="text-gray-500">Hamster Token</p>
+  </div>
+
+  <!-- Watch Ad Button -->
+  <button id="watchAdBtn" class="btn text-xl">📺 Watch Ad & Earn 0.1 🐹</button>
+
+  <!-- Other Buttons -->
+  <div class="grid grid-cols-2 gap-3 mt-4">
+    <button id="dailyBonusBtn" class="btn">🎁 Daily Bonus</button>
+    <button id="referralBtn" class="btn">👥 Referral</button>
+    <button id="leaderboardBtn" class="btn">🏆 Leaderboard</button>
+    <button id="withdrawBtn" class="btn">💸 Withdraw</button>
+  </div>
+
+  <!-- Ad Script -->
+  <div id="adContainer" class="mt-6 text-center">
+    <h2 class="font-semibold text-gray-600">Sponsored</h2>
+    <!-- Monetag / GigaPub Script Slot -->
+    <script src='//libtl.com/sdk.js' data-zone='9465942' data-sdk='show_9465942'></script>
+  </div>
+
+  <script>
+    // Temporary Balance System (MongoDB এর আগে টেস্ট করার জন্য)
+    let balance = 0.0;
+
+    document.getElementById("watchAdBtn").addEventListener("click", () => {
+      // এখানে Backend MongoDB call হবে
+      balance += 0.1;
+      document.getElementById("balance").innerText = balance.toFixed(1);
+      alert("You earned 0.1 Hamster Token! 🎉");
+    });
+
+    document.getElementById("dailyBonusBtn").addEventListener("click", () => {
+      alert("Daily Bonus Coming Soon (MongoDB backend এ যুক্ত হবে)");
+    });
+
+    document.getElementById("referralBtn").addEventListener("click", () => {
+      alert("Referral System Coming Soon (MongoDB backend এ যুক্ত হবে)");
+    });
+
+    document.getElementById("leaderboardBtn").addEventListener("click", () => {
+      alert("Leaderboard Coming Soon (MongoDB backend এ যুক্ত হবে)");
+    });
+
+    document.getElementById("withdrawBtn").addEventListener("click", () => {
+      alert("Withdraw System Coming Soon (MongoDB backend এ যুক্ত হবে)");
+    });
+  </script>
+
+</body>
+</html>
